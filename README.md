@@ -42,11 +42,16 @@ Un tapis ne peut être créé que sur une cellule libre. Sa création associe
 automatiquement le tapis à cette cellule. Une forme peut être stockée, chargée
 sur un convoyeur, puis déplacée vers la machine située à sa sortie.
 
-
 ## Arborescence
 
 ```text
 shapez/
+├── GUIDE_GIT_GITHUB.md
+├── Partie 3.pdf
+├── README.md
+├── ressources/
+│   └── q15.graph.png
+├── shapez.jar
 ├── src/
 │   ├── Cardinal.java
 │   ├── Cellule.java
@@ -55,20 +60,20 @@ shapez/
 │   ├── Forme.java
 │   ├── Grille.java
 │   ├── Machine.java
+│   ├── Main.java
 │   └── Tapis.java
-├── tests/
-│   ├── TestCellule.java
-│   ├── TestCelluleOrientee.java
-│   ├── TestConvoyeur.java
-│   ├── TestForme.java
-│   ├── TestFirstPart.java
-│   ├── TestTapis.java
-│   └── TestGrille.java
-├── main.java
-├── Partie 3.pdf
-├── GUIDE_GIT_GITHUB.md
-└── README.md
+└── tests/
+    ├── AllTests.java
+    ├── TestCellule.java
+    ├── TestCelluleOrientee.java
+    ├── TestConvoyeur.java
+    ├── TestFirstPart.java
+    ├── TestForme.java
+    ├── TestGrille.java
+    └── TestTapis.java
 ```
+
+*(Note : le dossier `bin/` est généré automatiquement lors de la compilation).*
 
 ## Auteurs / date de dernière modification
 
@@ -78,59 +83,63 @@ shapez/
 - Marc-Eloi de Besombes
 - Zyad Zougaghi Kassimi-Alaoui
 
-Dernière mise à jour du README : 18 novembre 2026.
+Dernière mise à jour du README : 21 novembre 2026.
 
 ## Guide d'utilisation
 
 ### Prérequis
 
-- Java Development Kit (JDK) ;
-- un IDE ;
+- Java Development Kit (JDK 17 ou supérieur) ;
+- Un terminal ou un IDE (VS Code, IntelliJ, Eclipse).
 
-### Ouverture du projet
+### Exécution rapide via l'archive JAR
 
-Ouvrir le dossier `shapez` dans VS Code. Les sources se trouvent dans `src/`
-et les tests exécutables dans `tests/`.
+Le projet embarque une archive exécutable `shapez.jar` permettant de lancer directement la simulation ou les tests sans recompiler :
 
-### Compilation
+- **Lancer la simulation principale :**
+  ```bash
+  java -jar shapez.jar
+  ```
 
-Depuis le dossier `shapez`, la compilation peut être lancée avec :
+- **Lancer l'ensemble de la suite de tests :**
+  ```bash
+  java -cp shapez.jar tests.AllTests
+  ```
 
-```bash
-mkdir -p out
-javac -d out src/*.java tests/*.java main.java
-```
+### Compilation manuelle
 
-### Exécution du programme principal
-
-```bash
-java -cp out src.main
-```
-
-### Exécution des tests
-
-Après compilation, les tests unitaires peuvent être exécutés individuellement :
+Depuis la racine du dossier `shapez/`, la compilation vers le répertoire `bin/` s'effectue avec :
 
 ```bash
-java -cp out tests.TestForme
-java -cp out tests.TestCellule
-java -cp out tests.TestCelluleOrientee
-java -cp out tests.TestTapis
-java -cp out tests.TestConvoyeur
-java -cp out tests.TestGrille
+javac -d bin src/*.java tests/*.java
 ```
 
-Les scénarios de la première partie du sujet sont exécutés avec :
+*(Pour régénérer l'archive `.jar` après modification : `jar cfe shapez.jar src.Main -C bin .`)*
 
-```bash
-java -cp out src.tests.TestFirstPart
-```
+### Exécution après compilation manuelle
 
-Ce test couvre les scénarios de stockage, chargement, déplacement, destination,
-mise à jour et conservation des formes.
+- **Programme principal (`src.Main`) :**
+  ```bash
+  java -cp bin src.Main
+  ```
 
-Chaque test affiche un message de réussite ou lève une `AssertionError`
-en cas de comportement incorrect.
+- **Lancement de tous les tests en une fois :**
+  ```bash
+  java -cp bin tests.AllTests
+  ```
+
+- **Exécution individuelle des fichiers de test :**
+  ```bash
+  java -cp bin tests.TestForme
+  java -cp bin tests.TestCellule
+  java -cp bin tests.TestCelluleOrientee
+  java -cp bin tests.TestTapis
+  java -cp bin tests.TestConvoyeur
+  java -cp bin tests.TestGrille
+  java -cp bin tests.TestFirstPart
+  ```
+
+Chaque test affiche un message de réussite ou lève une `AssertionError` en cas de comportement incorrect.
 
 ## Licence
 
