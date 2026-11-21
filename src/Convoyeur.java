@@ -1,24 +1,32 @@
 package src;
 
 public abstract class Convoyeur extends Machine {
-    private CelluleOriente[] entrees;
-    private CelluleOriente[] sorties;
+    private final CelluleOriente[] entrees;
+    private final CelluleOriente[] sorties;
     private Forme forme;
     private Forme stockage;
 
-    protected Convoyeur(CelluleOriente[] entrees, CelluleOriente[] sorties) {
+    protected Convoyeur(
+            CelluleOriente[] entrees,
+            CelluleOriente[] sorties
+    ) {
         this.entrees = entrees;
         this.sorties = sorties;
     }
 
+    @Override
     public boolean est_disponible() {
         return forme == null && stockage == null;
     }
 
+    @Override
     public Machine destination() {
-        if (sorties[0] == null || sorties[0].getCellule() == null) {
+        if (sorties.length == 0
+                || sorties[0] == null
+                || sorties[0].getCellule() == null) {
             return null;
         }
+
         return sorties[0].getCellule().getMachine();
     }
 
@@ -27,36 +35,49 @@ public abstract class Convoyeur extends Machine {
             ajouter_forme();
         }
 
-        if (forme == null || destination() == null) {
+        if (forme == null) {
             return;
         }
 
         Machine destination = destination();
-        if (destination.est_disponible()) {
-            destination.stocker_forme(forme);
-            destination.ajouter_forme();
-            forme = null;
+
+        if (destination == null || !destination.est_disponible()) {
+            return;
         }
+
+        destination.stocker_forme(forme);
+        destination.ajouter_forme();
+        forme = null;
     }
 
+    @Override
     public void extraire_forme() {
         forme = null;
     }
 
-    public void stocker_forme(Forme nouvelle_forme) {
-        if (stockage == null) {
-            stockage = nouvelle_forme;
-        }
+    @Override
+    public void stocker_forme(Forme nouvelleForme) {
+      if (stockage == null) {
+          stockage = nouvelleForme;
+      }
     }
-
+   
+    @Override
     public void ajouter_forme() {
         if (forme == null && stockage != null) {
             forme = stockage;
             stockage = null;
         }
     }
-
+ 
+    @Override
     public Cellule emplacement() {
+        if (entrees.length == 0
+                || entrees[0] == null
+                || entrees[0].getCellule() == null) {
+            return null;
+        }
+
         return entrees[0].getCellule();
     }
 

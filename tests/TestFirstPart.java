@@ -1,5 +1,4 @@
-
-package src.tests;
+package tests;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -209,9 +208,9 @@ public class TestFirstPart {
         Cellule cellule1 = new Cellule(0, 0);
         Cellule cellule2 = new Cellule(1, 0);
         Cellule cellule3 = new Cellule(2, 0);
-        Tapis c1 = new Tapis(cellule1, Cardinal.EST, Cardinal.OUEST);
-        Tapis c2 = new Tapis(cellule2, Cardinal.EST, Cardinal.SUD);
-        Tapis c3 = new Tapis(cellule3, Cardinal.OUEST, Cardinal.EST);
+        Tapis c1 = new Tapis(cellule1, Cardinal.OUEST, Cardinal.EST);
+        Tapis c2 = new Tapis(cellule2, Cardinal.OUEST, Cardinal.SUD);
+        Tapis c3 = new Tapis(cellule3, Cardinal.EST, Cardinal.OUEST);
         c1.getSorties()[0] = new CelluleOriente(c2.emplacement(), Cardinal.EST);
 
         verifierDestination(c1, c2, "C1.destination doit être C2");
@@ -222,10 +221,10 @@ public class TestFirstPart {
         Grille grille = new Grille();
         Cellule cellule1 = new Cellule(0, 0);
         Cellule cellule2 = new Cellule(1, 0);
-        Cellule cellule3 = new Cellule(2, 0);
-        Tapis c1 = new Tapis(cellule1, Cardinal.EST, Cardinal.OUEST);
-        Tapis c2 = new Tapis(cellule2, Cardinal.EST, Cardinal.SUD);
-        Tapis c3 = new Tapis(cellule3, Cardinal.OUEST, Cardinal.EST);
+        Cellule cellule3 = new Cellule(2, 0);              
+        Tapis c1 = new Tapis(cellule1, Cardinal.OUEST, Cardinal.EST);
+        Tapis c2 = new Tapis(cellule2, Cardinal.OUEST, Cardinal.SUD);
+        Tapis c3 = new Tapis(cellule3, Cardinal.EST, Cardinal.OUEST);
         c1.getSorties()[0] = new CelluleOriente(c2.emplacement(), Cardinal.EST);
         grille.ajouter(c1);
         grille.ajouter(c2);
